@@ -1,20 +1,60 @@
 /******/ (() => { // webpackBootstrap
 /******/ 	"use strict";
-/******/ 	var __webpack_modules__ = ([
-/* 0 */,
-/* 1 */
-/***/ ((module) => {
+/******/ 	var __webpack_modules__ = ({
 
-module.exports = require("compression");
+/***/ "./mikro-orm.config.ts":
+/*!*****************************!*\
+  !*** ./mikro-orm.config.ts ***!
+  \*****************************/
+/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+
+
+Object.defineProperty(exports, "__esModule", ({ value: true }));
+const appointment_entity_1 = __webpack_require__(/*! ./src/database/entities/appointment.entity */ "./src/database/entities/appointment.entity.ts");
+const entity_generator_1 = __webpack_require__(/*! @mikro-orm/entity-generator */ "@mikro-orm/entity-generator");
+const core_1 = __webpack_require__(/*! @mikro-orm/core */ "@mikro-orm/core");
+const migrations_1 = __webpack_require__(/*! @mikro-orm/migrations */ "@mikro-orm/migrations");
+const seeder_1 = __webpack_require__(/*! @mikro-orm/seeder */ "@mikro-orm/seeder");
+const user_entity_1 = __webpack_require__(/*! ./src/database/entities/user.entity */ "./src/database/entities/user.entity.ts");
+const postgresql_1 = __webpack_require__(/*! @mikro-orm/postgresql */ "@mikro-orm/postgresql");
+exports["default"] = (0, postgresql_1.defineConfig)({
+    host: process.env.DB_HOST || "localhost",
+    port: parseInt(process.env.DB_PORT || "5432"),
+    user: process.env.DB_USER || "postgres",
+    password: process.env.DB_PASSWORD || "SQL2599",
+    dbName: process.env.DB_NAME || "toothfair",
+    entities: [user_entity_1.User, appointment_entity_1.Appointment],
+    debug: process.env.NODE_ENV === "development",
+    loadStrategy: core_1.LoadStrategy.JOINED,
+    migrations: {
+        path: "dist/database/migrations",
+        pathTs: "src/database/migrations",
+        tableName: "mikro_orm_migrations",
+        transactional: true,
+        disableForeignKeys: true,
+        allOrNothing: true,
+        dropTables: true,
+        safe: false,
+        snapshot: true,
+    },
+    seeder: {
+        path: "dist/database/seeds",
+        pathTs: "src/database/seeds",
+        defaultSeeder: "DatabaseSeeder",
+        glob: "!(*.d).{js,ts}",
+        emit: "ts",
+        fileName: (className) => className,
+    },
+    extensions: [migrations_1.Migrator, entity_generator_1.EntityGenerator, seeder_1.SeedManager],
+});
+
 
 /***/ }),
-/* 2 */
-/***/ ((module) => {
 
-module.exports = require("@nestjs/swagger");
-
-/***/ }),
-/* 3 */
+/***/ "./src/app.module.ts":
+/*!***************************!*\
+  !*** ./src/app.module.ts ***!
+  \***************************/
 /***/ (function(__unused_webpack_module, exports, __webpack_require__) {
 
 
@@ -26,17 +66,17 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 };
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.AppModule = void 0;
-const appointments_module_1 = __webpack_require__(4);
-const auth_module_1 = __webpack_require__(20);
-const common_module_1 = __webpack_require__(27);
-const config_1 = __webpack_require__(28);
-const health_module_1 = __webpack_require__(29);
-const jwt_1 = __webpack_require__(23);
-const nestjs_1 = __webpack_require__(19);
-const common_1 = __webpack_require__(11);
-const passport_1 = __webpack_require__(13);
-const users_module_1 = __webpack_require__(31);
-const mikro_orm_config_1 = __webpack_require__(37);
+const appointments_module_1 = __webpack_require__(/*! ./modules/appointments/appointments.module */ "./src/modules/appointments/appointments.module.ts");
+const auth_module_1 = __webpack_require__(/*! ./modules/auth/auth.module */ "./src/modules/auth/auth.module.ts");
+const common_module_1 = __webpack_require__(/*! ./common/common.module */ "./src/common/common.module.ts");
+const config_1 = __webpack_require__(/*! @nestjs/config */ "@nestjs/config");
+const health_module_1 = __webpack_require__(/*! ./health/health.module */ "./src/health/health.module.ts");
+const jwt_1 = __webpack_require__(/*! @nestjs/jwt */ "@nestjs/jwt");
+const nestjs_1 = __webpack_require__(/*! @mikro-orm/nestjs */ "@mikro-orm/nestjs");
+const common_1 = __webpack_require__(/*! @nestjs/common */ "@nestjs/common");
+const passport_1 = __webpack_require__(/*! @nestjs/passport */ "@nestjs/passport");
+const users_module_1 = __webpack_require__(/*! ./modules/users/users.module */ "./src/modules/users/users.module.ts");
+const mikro_orm_config_1 = __webpack_require__(/*! ../mikro-orm.config */ "./mikro-orm.config.ts");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -64,7 +104,11 @@ exports.AppModule = AppModule = __decorate([
 
 
 /***/ }),
-/* 4 */
+
+/***/ "./src/common/common.module.ts":
+/*!*************************************!*\
+  !*** ./src/common/common.module.ts ***!
+  \*************************************/
 /***/ (function(__unused_webpack_module, exports, __webpack_require__) {
 
 
@@ -75,28 +119,91 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
     return c > 3 && r && Object.defineProperty(target, key, r), r;
 };
 Object.defineProperty(exports, "__esModule", ({ value: true }));
-exports.AppointmentsModule = void 0;
-const appointment_entity_1 = __webpack_require__(5);
-const appointments_controller_1 = __webpack_require__(10);
-const appointments_service_1 = __webpack_require__(14);
-const nestjs_1 = __webpack_require__(19);
-const common_1 = __webpack_require__(11);
-const user_entity_1 = __webpack_require__(7);
-let AppointmentsModule = class AppointmentsModule {
+exports.CommonModule = void 0;
+const common_1 = __webpack_require__(/*! @nestjs/common */ "@nestjs/common");
+let CommonModule = class CommonModule {
 };
-exports.AppointmentsModule = AppointmentsModule;
-exports.AppointmentsModule = AppointmentsModule = __decorate([
+exports.CommonModule = CommonModule;
+exports.CommonModule = CommonModule = __decorate([
     (0, common_1.Module)({
-        imports: [nestjs_1.MikroOrmModule.forFeature([appointment_entity_1.Appointment, user_entity_1.User])],
-        controllers: [appointments_controller_1.AppointmentsController],
-        providers: [appointments_service_1.AppointmentsService],
-        exports: [appointments_service_1.AppointmentsService],
+        providers: [],
+        exports: [],
     })
-], AppointmentsModule);
+], CommonModule);
 
 
 /***/ }),
-/* 5 */
+
+/***/ "./src/common/dto/pagination.dto.ts":
+/*!******************************************!*\
+  !*** ./src/common/dto/pagination.dto.ts ***!
+  \******************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
+    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+    return c > 3 && r && Object.defineProperty(target, key, r), r;
+};
+var __metadata = (this && this.__metadata) || function (k, v) {
+    if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
+};
+Object.defineProperty(exports, "__esModule", ({ value: true }));
+exports.PaginatedResponseDto = exports.PaginationDto = void 0;
+const class_validator_1 = __webpack_require__(/*! class-validator */ "class-validator");
+const swagger_1 = __webpack_require__(/*! @nestjs/swagger */ "@nestjs/swagger");
+const class_transformer_1 = __webpack_require__(/*! class-transformer */ "class-transformer");
+class PaginationDto {
+    constructor() {
+        this.page = 1;
+        this.limit = 10;
+        this.sortOrder = 'DESC';
+    }
+}
+exports.PaginationDto = PaginationDto;
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ minimum: 1, default: 1 }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_transformer_1.Type)(() => Number),
+    (0, class_validator_1.IsPositive)(),
+    __metadata("design:type", Number)
+], PaginationDto.prototype, "page", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ minimum: 1, maximum: 100, default: 10 }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_transformer_1.Type)(() => Number),
+    (0, class_validator_1.Min)(1),
+    (0, class_validator_1.Max)(100),
+    __metadata("design:type", Number)
+], PaginationDto.prototype, "limit", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", String)
+], PaginationDto.prototype, "search", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", String)
+], PaginationDto.prototype, "sortBy", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ enum: ['ASC', 'DESC'], default: 'DESC' }),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", String)
+], PaginationDto.prototype, "sortOrder", void 0);
+class PaginatedResponseDto {
+}
+exports.PaginatedResponseDto = PaginatedResponseDto;
+
+
+/***/ }),
+
+/***/ "./src/database/entities/appointment.entity.ts":
+/*!*****************************************************!*\
+  !*** ./src/database/entities/appointment.entity.ts ***!
+  \*****************************************************/
 /***/ (function(__unused_webpack_module, exports, __webpack_require__) {
 
 
@@ -112,9 +219,9 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 var _a, _b, _c, _d, _e, _f;
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.Appointment = exports.AppointmentType = exports.AppointmentStatus = void 0;
-const core_1 = __webpack_require__(6);
-const user_entity_1 = __webpack_require__(7);
-const uuid_1 = __webpack_require__(9);
+const core_1 = __webpack_require__(/*! @mikro-orm/core */ "@mikro-orm/core");
+const user_entity_1 = __webpack_require__(/*! ./user.entity */ "./src/database/entities/user.entity.ts");
+const uuid_1 = __webpack_require__(/*! uuid */ "uuid");
 var AppointmentStatus;
 (function (AppointmentStatus) {
     AppointmentStatus["PENDING"] = "pending";
@@ -236,13 +343,11 @@ exports.Appointment = Appointment = __decorate([
 
 
 /***/ }),
-/* 6 */
-/***/ ((module) => {
 
-module.exports = require("@mikro-orm/core");
-
-/***/ }),
-/* 7 */
+/***/ "./src/database/entities/user.entity.ts":
+/*!**********************************************!*\
+  !*** ./src/database/entities/user.entity.ts ***!
+  \**********************************************/
 /***/ (function(__unused_webpack_module, exports, __webpack_require__) {
 
 
@@ -258,10 +363,10 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 var _a, _b, _c;
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.User = exports.UserRole = void 0;
-const bcrypt = __webpack_require__(8);
-const core_1 = __webpack_require__(6);
-const appointment_entity_1 = __webpack_require__(5);
-const uuid_1 = __webpack_require__(9);
+const bcrypt = __webpack_require__(/*! bcryptjs */ "bcryptjs");
+const core_1 = __webpack_require__(/*! @mikro-orm/core */ "@mikro-orm/core");
+const appointment_entity_1 = __webpack_require__(/*! ./appointment.entity */ "./src/database/entities/appointment.entity.ts");
+const uuid_1 = __webpack_require__(/*! uuid */ "uuid");
 var UserRole;
 (function (UserRole) {
     UserRole["ADMIN"] = "admin";
@@ -353,19 +458,111 @@ exports.User = User = __decorate([
 
 
 /***/ }),
-/* 8 */
-/***/ ((module) => {
 
-module.exports = require("bcryptjs");
+/***/ "./src/health/health.controller.ts":
+/*!*****************************************!*\
+  !*** ./src/health/health.controller.ts ***!
+  \*****************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
+    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+    return c > 3 && r && Object.defineProperty(target, key, r), r;
+};
+var __metadata = (this && this.__metadata) || function (k, v) {
+    if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
+};
+Object.defineProperty(exports, "__esModule", ({ value: true }));
+exports.HealthController = void 0;
+const swagger_1 = __webpack_require__(/*! @nestjs/swagger */ "@nestjs/swagger");
+const common_1 = __webpack_require__(/*! @nestjs/common */ "@nestjs/common");
+let HealthController = class HealthController {
+    check() {
+        return {
+            status: 'ok',
+            timestamp: new Date().toISOString(),
+            uptime: process.uptime(),
+        };
+    }
+    ready() {
+        return {
+            status: 'ready',
+            timestamp: new Date().toISOString(),
+        };
+    }
+    live() {
+        return {
+            status: 'alive',
+            timestamp: new Date().toISOString(),
+        };
+    }
+};
+exports.HealthController = HealthController;
+__decorate([
+    (0, common_1.Get)(),
+    (0, swagger_1.ApiOperation)({ summary: 'Health check endpoint' }),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", void 0)
+], HealthController.prototype, "check", null);
+__decorate([
+    (0, common_1.Get)('ready'),
+    (0, swagger_1.ApiOperation)({ summary: 'Readiness probe endpoint' }),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", void 0)
+], HealthController.prototype, "ready", null);
+__decorate([
+    (0, common_1.Get)('live'),
+    (0, swagger_1.ApiOperation)({ summary: 'Liveness probe endpoint' }),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", void 0)
+], HealthController.prototype, "live", null);
+exports.HealthController = HealthController = __decorate([
+    (0, swagger_1.ApiTags)('health'),
+    (0, common_1.Controller)('health')
+], HealthController);
+
 
 /***/ }),
-/* 9 */
-/***/ ((module) => {
 
-module.exports = require("uuid");
+/***/ "./src/health/health.module.ts":
+/*!*************************************!*\
+  !*** ./src/health/health.module.ts ***!
+  \*************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
+    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+    return c > 3 && r && Object.defineProperty(target, key, r), r;
+};
+Object.defineProperty(exports, "__esModule", ({ value: true }));
+exports.HealthModule = void 0;
+const health_controller_1 = __webpack_require__(/*! ./health.controller */ "./src/health/health.controller.ts");
+const common_1 = __webpack_require__(/*! @nestjs/common */ "@nestjs/common");
+let HealthModule = class HealthModule {
+};
+exports.HealthModule = HealthModule;
+exports.HealthModule = HealthModule = __decorate([
+    (0, common_1.Module)({
+        controllers: [health_controller_1.HealthController],
+    })
+], HealthModule);
+
 
 /***/ }),
-/* 10 */
+
+/***/ "./src/modules/appointments/appointments.controller.ts":
+/*!*************************************************************!*\
+  !*** ./src/modules/appointments/appointments.controller.ts ***!
+  \*************************************************************/
 /***/ (function(__unused_webpack_module, exports, __webpack_require__) {
 
 
@@ -384,12 +581,12 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 var _a, _b, _c, _d, _e;
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.AppointmentsController = void 0;
-const common_1 = __webpack_require__(11);
-const swagger_1 = __webpack_require__(2);
-const jwt_auth_guard_1 = __webpack_require__(12);
-const appointments_service_1 = __webpack_require__(14);
-const appointment_dto_1 = __webpack_require__(15);
-const pagination_dto_1 = __webpack_require__(17);
+const common_1 = __webpack_require__(/*! @nestjs/common */ "@nestjs/common");
+const swagger_1 = __webpack_require__(/*! @nestjs/swagger */ "@nestjs/swagger");
+const jwt_auth_guard_1 = __webpack_require__(/*! @/modules/auth/guards/jwt-auth.guard */ "./src/modules/auth/guards/jwt-auth.guard.ts");
+const appointments_service_1 = __webpack_require__(/*! ./appointments.service */ "./src/modules/appointments/appointments.service.ts");
+const appointment_dto_1 = __webpack_require__(/*! ./dto/appointment.dto */ "./src/modules/appointments/dto/appointment.dto.ts");
+const pagination_dto_1 = __webpack_require__(/*! @/common/dto/pagination.dto */ "./src/common/dto/pagination.dto.ts");
 let AppointmentsController = class AppointmentsController {
     constructor(appointmentsService) {
         this.appointmentsService = appointmentsService;
@@ -502,13 +699,11 @@ exports.AppointmentsController = AppointmentsController = __decorate([
 
 
 /***/ }),
-/* 11 */
-/***/ ((module) => {
 
-module.exports = require("@nestjs/common");
-
-/***/ }),
-/* 12 */
+/***/ "./src/modules/appointments/appointments.module.ts":
+/*!*********************************************************!*\
+  !*** ./src/modules/appointments/appointments.module.ts ***!
+  \*********************************************************/
 /***/ (function(__unused_webpack_module, exports, __webpack_require__) {
 
 
@@ -519,25 +714,32 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
     return c > 3 && r && Object.defineProperty(target, key, r), r;
 };
 Object.defineProperty(exports, "__esModule", ({ value: true }));
-exports.JwtAuthGuard = void 0;
-const passport_1 = __webpack_require__(13);
-const common_1 = __webpack_require__(11);
-let JwtAuthGuard = class JwtAuthGuard extends (0, passport_1.AuthGuard)('jwt') {
+exports.AppointmentsModule = void 0;
+const appointment_entity_1 = __webpack_require__(/*! @/database/entities/appointment.entity */ "./src/database/entities/appointment.entity.ts");
+const appointments_controller_1 = __webpack_require__(/*! ./appointments.controller */ "./src/modules/appointments/appointments.controller.ts");
+const appointments_service_1 = __webpack_require__(/*! ./appointments.service */ "./src/modules/appointments/appointments.service.ts");
+const nestjs_1 = __webpack_require__(/*! @mikro-orm/nestjs */ "@mikro-orm/nestjs");
+const common_1 = __webpack_require__(/*! @nestjs/common */ "@nestjs/common");
+const user_entity_1 = __webpack_require__(/*! @/database/entities/user.entity */ "./src/database/entities/user.entity.ts");
+let AppointmentsModule = class AppointmentsModule {
 };
-exports.JwtAuthGuard = JwtAuthGuard;
-exports.JwtAuthGuard = JwtAuthGuard = __decorate([
-    (0, common_1.Injectable)()
-], JwtAuthGuard);
+exports.AppointmentsModule = AppointmentsModule;
+exports.AppointmentsModule = AppointmentsModule = __decorate([
+    (0, common_1.Module)({
+        imports: [nestjs_1.MikroOrmModule.forFeature([appointment_entity_1.Appointment, user_entity_1.User])],
+        controllers: [appointments_controller_1.AppointmentsController],
+        providers: [appointments_service_1.AppointmentsService],
+        exports: [appointments_service_1.AppointmentsService],
+    })
+], AppointmentsModule);
 
 
 /***/ }),
-/* 13 */
-/***/ ((module) => {
 
-module.exports = require("@nestjs/passport");
-
-/***/ }),
-/* 14 */
+/***/ "./src/modules/appointments/appointments.service.ts":
+/*!**********************************************************!*\
+  !*** ./src/modules/appointments/appointments.service.ts ***!
+  \**********************************************************/
 /***/ (function(__unused_webpack_module, exports, __webpack_require__) {
 
 
@@ -553,10 +755,10 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 var _a;
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.AppointmentsService = void 0;
-const appointment_entity_1 = __webpack_require__(5);
-const common_1 = __webpack_require__(11);
-const user_entity_1 = __webpack_require__(7);
-const core_1 = __webpack_require__(6);
+const appointment_entity_1 = __webpack_require__(/*! @/database/entities/appointment.entity */ "./src/database/entities/appointment.entity.ts");
+const common_1 = __webpack_require__(/*! @nestjs/common */ "@nestjs/common");
+const user_entity_1 = __webpack_require__(/*! @/database/entities/user.entity */ "./src/database/entities/user.entity.ts");
+const core_1 = __webpack_require__(/*! @mikro-orm/core */ "@mikro-orm/core");
 let AppointmentsService = class AppointmentsService {
     constructor(em) {
         this.em = em;
@@ -701,7 +903,11 @@ exports.AppointmentsService = AppointmentsService = __decorate([
 
 
 /***/ }),
-/* 15 */
+
+/***/ "./src/modules/appointments/dto/appointment.dto.ts":
+/*!*********************************************************!*\
+  !*** ./src/modules/appointments/dto/appointment.dto.ts ***!
+  \*********************************************************/
 /***/ (function(__unused_webpack_module, exports, __webpack_require__) {
 
 
@@ -717,9 +923,9 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 var _a, _b, _c, _d;
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.AppointmentQueryDto = exports.UpdateAppointmentDto = exports.CreateAppointmentDto = void 0;
-const swagger_1 = __webpack_require__(2);
-const appointment_entity_1 = __webpack_require__(5);
-const class_validator_1 = __webpack_require__(16);
+const swagger_1 = __webpack_require__(/*! @nestjs/swagger */ "@nestjs/swagger");
+const appointment_entity_1 = __webpack_require__(/*! @/database/entities/appointment.entity */ "./src/database/entities/appointment.entity.ts");
+const class_validator_1 = __webpack_require__(/*! class-validator */ "class-validator");
 class CreateAppointmentDto {
 }
 exports.CreateAppointmentDto = CreateAppointmentDto;
@@ -878,128 +1084,11 @@ __decorate([
 
 
 /***/ }),
-/* 16 */
-/***/ ((module) => {
 
-module.exports = require("class-validator");
-
-/***/ }),
-/* 17 */
-/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
-
-
-var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
-    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
-    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
-    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
-    return c > 3 && r && Object.defineProperty(target, key, r), r;
-};
-var __metadata = (this && this.__metadata) || function (k, v) {
-    if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
-};
-Object.defineProperty(exports, "__esModule", ({ value: true }));
-exports.PaginatedResponseDto = exports.PaginationDto = void 0;
-const class_validator_1 = __webpack_require__(16);
-const swagger_1 = __webpack_require__(2);
-const class_transformer_1 = __webpack_require__(18);
-class PaginationDto {
-    constructor() {
-        this.page = 1;
-        this.limit = 10;
-        this.sortOrder = 'DESC';
-    }
-}
-exports.PaginationDto = PaginationDto;
-__decorate([
-    (0, swagger_1.ApiPropertyOptional)({ minimum: 1, default: 1 }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_transformer_1.Type)(() => Number),
-    (0, class_validator_1.IsPositive)(),
-    __metadata("design:type", Number)
-], PaginationDto.prototype, "page", void 0);
-__decorate([
-    (0, swagger_1.ApiPropertyOptional)({ minimum: 1, maximum: 100, default: 10 }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_transformer_1.Type)(() => Number),
-    (0, class_validator_1.Min)(1),
-    (0, class_validator_1.Max)(100),
-    __metadata("design:type", Number)
-], PaginationDto.prototype, "limit", void 0);
-__decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
-    (0, class_validator_1.IsOptional)(),
-    __metadata("design:type", String)
-], PaginationDto.prototype, "search", void 0);
-__decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
-    (0, class_validator_1.IsOptional)(),
-    __metadata("design:type", String)
-], PaginationDto.prototype, "sortBy", void 0);
-__decorate([
-    (0, swagger_1.ApiPropertyOptional)({ enum: ['ASC', 'DESC'], default: 'DESC' }),
-    (0, class_validator_1.IsOptional)(),
-    __metadata("design:type", String)
-], PaginationDto.prototype, "sortOrder", void 0);
-class PaginatedResponseDto {
-}
-exports.PaginatedResponseDto = PaginatedResponseDto;
-
-
-/***/ }),
-/* 18 */
-/***/ ((module) => {
-
-module.exports = require("class-transformer");
-
-/***/ }),
-/* 19 */
-/***/ ((module) => {
-
-module.exports = require("@mikro-orm/nestjs");
-
-/***/ }),
-/* 20 */
-/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
-
-
-var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
-    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
-    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
-    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
-    return c > 3 && r && Object.defineProperty(target, key, r), r;
-};
-Object.defineProperty(exports, "__esModule", ({ value: true }));
-exports.AuthModule = void 0;
-const auth_controller_1 = __webpack_require__(21);
-const auth_service_1 = __webpack_require__(22);
-const jwt_1 = __webpack_require__(23);
-const jwt_strategy_1 = __webpack_require__(25);
-const nestjs_1 = __webpack_require__(19);
-const common_1 = __webpack_require__(11);
-const passport_1 = __webpack_require__(13);
-const user_entity_1 = __webpack_require__(7);
-let AuthModule = class AuthModule {
-};
-exports.AuthModule = AuthModule;
-exports.AuthModule = AuthModule = __decorate([
-    (0, common_1.Module)({
-        imports: [
-            nestjs_1.MikroOrmModule.forFeature([user_entity_1.User]),
-            passport_1.PassportModule,
-            jwt_1.JwtModule.register({
-                secret: process.env.JWT_SECRET || 'fallback-secret',
-                signOptions: { expiresIn: process.env.JWT_EXPIRES_IN || '7d' },
-            }),
-        ],
-        controllers: [auth_controller_1.AuthController],
-        providers: [auth_service_1.AuthService, jwt_strategy_1.JwtStrategy],
-        exports: [auth_service_1.AuthService],
-    })
-], AuthModule);
-
-
-/***/ }),
-/* 21 */
+/***/ "./src/modules/auth/auth.controller.ts":
+/*!*********************************************!*\
+  !*** ./src/modules/auth/auth.controller.ts ***!
+  \*********************************************/
 /***/ (function(__unused_webpack_module, exports, __webpack_require__) {
 
 
@@ -1018,10 +1107,10 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 var _a, _b, _c, _d, _e;
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.AuthController = void 0;
-const common_1 = __webpack_require__(11);
-const swagger_1 = __webpack_require__(2);
-const auth_service_1 = __webpack_require__(22);
-const auth_dto_1 = __webpack_require__(24);
+const common_1 = __webpack_require__(/*! @nestjs/common */ "@nestjs/common");
+const swagger_1 = __webpack_require__(/*! @nestjs/swagger */ "@nestjs/swagger");
+const auth_service_1 = __webpack_require__(/*! ./auth.service */ "./src/modules/auth/auth.service.ts");
+const auth_dto_1 = __webpack_require__(/*! ./dto/auth.dto */ "./src/modules/auth/dto/auth.dto.ts");
 let AuthController = class AuthController {
     constructor(authService) {
         this.authService = authService;
@@ -1063,7 +1152,56 @@ exports.AuthController = AuthController = __decorate([
 
 
 /***/ }),
-/* 22 */
+
+/***/ "./src/modules/auth/auth.module.ts":
+/*!*****************************************!*\
+  !*** ./src/modules/auth/auth.module.ts ***!
+  \*****************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
+    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+    return c > 3 && r && Object.defineProperty(target, key, r), r;
+};
+Object.defineProperty(exports, "__esModule", ({ value: true }));
+exports.AuthModule = void 0;
+const auth_controller_1 = __webpack_require__(/*! ./auth.controller */ "./src/modules/auth/auth.controller.ts");
+const auth_service_1 = __webpack_require__(/*! ./auth.service */ "./src/modules/auth/auth.service.ts");
+const jwt_1 = __webpack_require__(/*! @nestjs/jwt */ "@nestjs/jwt");
+const jwt_strategy_1 = __webpack_require__(/*! ./strategies/jwt.strategy */ "./src/modules/auth/strategies/jwt.strategy.ts");
+const nestjs_1 = __webpack_require__(/*! @mikro-orm/nestjs */ "@mikro-orm/nestjs");
+const common_1 = __webpack_require__(/*! @nestjs/common */ "@nestjs/common");
+const passport_1 = __webpack_require__(/*! @nestjs/passport */ "@nestjs/passport");
+const user_entity_1 = __webpack_require__(/*! @/database/entities/user.entity */ "./src/database/entities/user.entity.ts");
+let AuthModule = class AuthModule {
+};
+exports.AuthModule = AuthModule;
+exports.AuthModule = AuthModule = __decorate([
+    (0, common_1.Module)({
+        imports: [
+            nestjs_1.MikroOrmModule.forFeature([user_entity_1.User]),
+            passport_1.PassportModule,
+            jwt_1.JwtModule.register({
+                secret: process.env.JWT_SECRET || 'fallback-secret',
+                signOptions: { expiresIn: process.env.JWT_EXPIRES_IN || '7d' },
+            }),
+        ],
+        controllers: [auth_controller_1.AuthController],
+        providers: [auth_service_1.AuthService, jwt_strategy_1.JwtStrategy],
+        exports: [auth_service_1.AuthService],
+    })
+], AuthModule);
+
+
+/***/ }),
+
+/***/ "./src/modules/auth/auth.service.ts":
+/*!******************************************!*\
+  !*** ./src/modules/auth/auth.service.ts ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, exports, __webpack_require__) {
 
 
@@ -1079,10 +1217,10 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 var _a, _b;
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.AuthService = void 0;
-const common_1 = __webpack_require__(11);
-const user_entity_1 = __webpack_require__(7);
-const core_1 = __webpack_require__(6);
-const jwt_1 = __webpack_require__(23);
+const common_1 = __webpack_require__(/*! @nestjs/common */ "@nestjs/common");
+const user_entity_1 = __webpack_require__(/*! @/database/entities/user.entity */ "./src/database/entities/user.entity.ts");
+const core_1 = __webpack_require__(/*! @mikro-orm/core */ "@mikro-orm/core");
+const jwt_1 = __webpack_require__(/*! @nestjs/jwt */ "@nestjs/jwt");
 let AuthService = class AuthService {
     constructor(em, jwtService) {
         this.em = em;
@@ -1158,13 +1296,29 @@ exports.AuthService = AuthService = __decorate([
 
 
 /***/ }),
-/* 23 */
-/***/ ((module) => {
 
-module.exports = require("@nestjs/jwt");
+/***/ "./src/modules/auth/decorators/current-user.decorator.ts":
+/*!***************************************************************!*\
+  !*** ./src/modules/auth/decorators/current-user.decorator.ts ***!
+  \***************************************************************/
+/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+
+
+Object.defineProperty(exports, "__esModule", ({ value: true }));
+exports.CurrentUser = void 0;
+const common_1 = __webpack_require__(/*! @nestjs/common */ "@nestjs/common");
+exports.CurrentUser = (0, common_1.createParamDecorator)((data, ctx) => {
+    const request = ctx.switchToHttp().getRequest();
+    return request.user;
+});
+
 
 /***/ }),
-/* 24 */
+
+/***/ "./src/modules/auth/dto/auth.dto.ts":
+/*!******************************************!*\
+  !*** ./src/modules/auth/dto/auth.dto.ts ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, exports, __webpack_require__) {
 
 
@@ -1179,8 +1333,8 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.AuthResponseDto = exports.JwtPayload = exports.RegisterDto = exports.LoginDto = void 0;
-const swagger_1 = __webpack_require__(2);
-const class_validator_1 = __webpack_require__(16);
+const swagger_1 = __webpack_require__(/*! @nestjs/swagger */ "@nestjs/swagger");
+const class_validator_1 = __webpack_require__(/*! class-validator */ "class-validator");
 class LoginDto {
 }
 exports.LoginDto = LoginDto;
@@ -1245,7 +1399,38 @@ exports.AuthResponseDto = AuthResponseDto;
 
 
 /***/ }),
-/* 25 */
+
+/***/ "./src/modules/auth/guards/jwt-auth.guard.ts":
+/*!***************************************************!*\
+  !*** ./src/modules/auth/guards/jwt-auth.guard.ts ***!
+  \***************************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
+
+
+var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
+    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+    return c > 3 && r && Object.defineProperty(target, key, r), r;
+};
+Object.defineProperty(exports, "__esModule", ({ value: true }));
+exports.JwtAuthGuard = void 0;
+const passport_1 = __webpack_require__(/*! @nestjs/passport */ "@nestjs/passport");
+const common_1 = __webpack_require__(/*! @nestjs/common */ "@nestjs/common");
+let JwtAuthGuard = class JwtAuthGuard extends (0, passport_1.AuthGuard)('jwt') {
+};
+exports.JwtAuthGuard = JwtAuthGuard;
+exports.JwtAuthGuard = JwtAuthGuard = __decorate([
+    (0, common_1.Injectable)()
+], JwtAuthGuard);
+
+
+/***/ }),
+
+/***/ "./src/modules/auth/strategies/jwt.strategy.ts":
+/*!*****************************************************!*\
+  !*** ./src/modules/auth/strategies/jwt.strategy.ts ***!
+  \*****************************************************/
 /***/ (function(__unused_webpack_module, exports, __webpack_require__) {
 
 
@@ -1261,10 +1446,10 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 var _a;
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.JwtStrategy = void 0;
-const passport_jwt_1 = __webpack_require__(26);
-const common_1 = __webpack_require__(11);
-const auth_service_1 = __webpack_require__(22);
-const passport_1 = __webpack_require__(13);
+const passport_jwt_1 = __webpack_require__(/*! passport-jwt */ "passport-jwt");
+const common_1 = __webpack_require__(/*! @nestjs/common */ "@nestjs/common");
+const auth_service_1 = __webpack_require__(/*! ../auth.service */ "./src/modules/auth/auth.service.ts");
+const passport_1 = __webpack_require__(/*! @nestjs/passport */ "@nestjs/passport");
 let JwtStrategy = class JwtStrategy extends (0, passport_1.PassportStrategy)(passport_jwt_1.Strategy) {
     constructor(authService) {
         super({
@@ -1290,69 +1475,11 @@ exports.JwtStrategy = JwtStrategy = __decorate([
 
 
 /***/ }),
-/* 26 */
-/***/ ((module) => {
 
-module.exports = require("passport-jwt");
-
-/***/ }),
-/* 27 */
-/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
-
-
-var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
-    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
-    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
-    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
-    return c > 3 && r && Object.defineProperty(target, key, r), r;
-};
-Object.defineProperty(exports, "__esModule", ({ value: true }));
-exports.CommonModule = void 0;
-const common_1 = __webpack_require__(11);
-let CommonModule = class CommonModule {
-};
-exports.CommonModule = CommonModule;
-exports.CommonModule = CommonModule = __decorate([
-    (0, common_1.Module)({
-        providers: [],
-        exports: [],
-    })
-], CommonModule);
-
-
-/***/ }),
-/* 28 */
-/***/ ((module) => {
-
-module.exports = require("@nestjs/config");
-
-/***/ }),
-/* 29 */
-/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
-
-
-var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
-    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
-    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
-    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
-    return c > 3 && r && Object.defineProperty(target, key, r), r;
-};
-Object.defineProperty(exports, "__esModule", ({ value: true }));
-exports.HealthModule = void 0;
-const health_controller_1 = __webpack_require__(30);
-const common_1 = __webpack_require__(11);
-let HealthModule = class HealthModule {
-};
-exports.HealthModule = HealthModule;
-exports.HealthModule = HealthModule = __decorate([
-    (0, common_1.Module)({
-        controllers: [health_controller_1.HealthController],
-    })
-], HealthModule);
-
-
-/***/ }),
-/* 30 */
+/***/ "./src/modules/users/dto/user.dto.ts":
+/*!*******************************************!*\
+  !*** ./src/modules/users/dto/user.dto.ts ***!
+  \*******************************************/
 /***/ (function(__unused_webpack_module, exports, __webpack_require__) {
 
 
@@ -1365,92 +1492,122 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
+var _a, _b, _c, _d;
 Object.defineProperty(exports, "__esModule", ({ value: true }));
-exports.HealthController = void 0;
-const swagger_1 = __webpack_require__(2);
-const common_1 = __webpack_require__(11);
-let HealthController = class HealthController {
-    check() {
-        return {
-            status: 'ok',
-            timestamp: new Date().toISOString(),
-            uptime: process.uptime(),
-        };
-    }
-    ready() {
-        return {
-            status: 'ready',
-            timestamp: new Date().toISOString(),
-        };
-    }
-    live() {
-        return {
-            status: 'alive',
-            timestamp: new Date().toISOString(),
-        };
-    }
-};
-exports.HealthController = HealthController;
+exports.UserProfileDto = exports.ChangePasswordDto = exports.UpdateProfileDto = void 0;
+const swagger_1 = __webpack_require__(/*! @nestjs/swagger */ "@nestjs/swagger");
+const class_validator_1 = __webpack_require__(/*! class-validator */ "class-validator");
+const user_entity_1 = __webpack_require__(/*! @/database/entities/user.entity */ "./src/database/entities/user.entity.ts");
+class UpdateProfileDto {
+}
+exports.UpdateProfileDto = UpdateProfileDto;
 __decorate([
-    (0, common_1.Get)(),
-    (0, swagger_1.ApiOperation)({ summary: 'Health check endpoint' }),
-    __metadata("design:type", Function),
-    __metadata("design:paramtypes", []),
-    __metadata("design:returntype", void 0)
-], HealthController.prototype, "check", null);
+    (0, swagger_1.ApiPropertyOptional)({ description: "User's first name" }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], UpdateProfileDto.prototype, "firstName", void 0);
 __decorate([
-    (0, common_1.Get)('ready'),
-    (0, swagger_1.ApiOperation)({ summary: 'Readiness probe endpoint' }),
-    __metadata("design:type", Function),
-    __metadata("design:paramtypes", []),
-    __metadata("design:returntype", void 0)
-], HealthController.prototype, "ready", null);
+    (0, swagger_1.ApiPropertyOptional)({ description: "User's last name" }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], UpdateProfileDto.prototype, "lastName", void 0);
 __decorate([
-    (0, common_1.Get)('live'),
-    (0, swagger_1.ApiOperation)({ summary: 'Liveness probe endpoint' }),
-    __metadata("design:type", Function),
-    __metadata("design:paramtypes", []),
-    __metadata("design:returntype", void 0)
-], HealthController.prototype, "live", null);
-exports.HealthController = HealthController = __decorate([
-    (0, swagger_1.ApiTags)('health'),
-    (0, common_1.Controller)('health')
-], HealthController);
+    (0, swagger_1.ApiPropertyOptional)({ description: "User's email address" }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsEmail)(),
+    __metadata("design:type", String)
+], UpdateProfileDto.prototype, "email", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: "User's phone number" }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], UpdateProfileDto.prototype, "phone", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: "User's date of birth" }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsDateString)(),
+    __metadata("design:type", String)
+], UpdateProfileDto.prototype, "dateOfBirth", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: "User's address" }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], UpdateProfileDto.prototype, "address", void 0);
+class ChangePasswordDto {
+}
+exports.ChangePasswordDto = ChangePasswordDto;
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: "Current password" }),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MinLength)(6),
+    __metadata("design:type", String)
+], ChangePasswordDto.prototype, "currentPassword", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: "New password" }),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MinLength)(6),
+    __metadata("design:type", String)
+], ChangePasswordDto.prototype, "newPassword", void 0);
+class UserProfileDto {
+}
+exports.UserProfileDto = UserProfileDto;
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: "User ID" }),
+    __metadata("design:type", String)
+], UserProfileDto.prototype, "id", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: "User's email address" }),
+    __metadata("design:type", String)
+], UserProfileDto.prototype, "email", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: "User's first name" }),
+    __metadata("design:type", String)
+], UserProfileDto.prototype, "firstName", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: "User's last name" }),
+    __metadata("design:type", String)
+], UserProfileDto.prototype, "lastName", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: "User's phone number" }),
+    __metadata("design:type", String)
+], UserProfileDto.prototype, "phone", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: "User's role" }),
+    (0, class_validator_1.IsEnum)(user_entity_1.UserRole),
+    __metadata("design:type", typeof (_a = typeof user_entity_1.UserRole !== "undefined" && user_entity_1.UserRole) === "function" ? _a : Object)
+], UserProfileDto.prototype, "role", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: "User's date of birth" }),
+    __metadata("design:type", typeof (_b = typeof Date !== "undefined" && Date) === "function" ? _b : Object)
+], UserProfileDto.prototype, "dateOfBirth", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: "User's address" }),
+    __metadata("design:type", String)
+], UserProfileDto.prototype, "address", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: "Account creation date" }),
+    __metadata("design:type", typeof (_c = typeof Date !== "undefined" && Date) === "function" ? _c : Object)
+], UserProfileDto.prototype, "createdAt", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: "Last update date" }),
+    __metadata("design:type", typeof (_d = typeof Date !== "undefined" && Date) === "function" ? _d : Object)
+], UserProfileDto.prototype, "updatedAt", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: "User's full name" }),
+    __metadata("design:type", String)
+], UserProfileDto.prototype, "fullName", void 0);
 
 
 /***/ }),
-/* 31 */
-/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
 
-
-var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
-    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
-    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
-    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
-    return c > 3 && r && Object.defineProperty(target, key, r), r;
-};
-Object.defineProperty(exports, "__esModule", ({ value: true }));
-exports.UsersModule = void 0;
-const nestjs_1 = __webpack_require__(19);
-const common_1 = __webpack_require__(11);
-const user_entity_1 = __webpack_require__(7);
-const users_controller_1 = __webpack_require__(32);
-const users_service_1 = __webpack_require__(34);
-let UsersModule = class UsersModule {
-};
-exports.UsersModule = UsersModule;
-exports.UsersModule = UsersModule = __decorate([
-    (0, common_1.Module)({
-        imports: [nestjs_1.MikroOrmModule.forFeature([user_entity_1.User])],
-        controllers: [users_controller_1.UsersController],
-        providers: [users_service_1.UsersService],
-        exports: [users_service_1.UsersService],
-    })
-], UsersModule);
-
-
-/***/ }),
-/* 32 */
+/***/ "./src/modules/users/users.controller.ts":
+/*!***********************************************!*\
+  !*** ./src/modules/users/users.controller.ts ***!
+  \***********************************************/
 /***/ (function(__unused_webpack_module, exports, __webpack_require__) {
 
 
@@ -1469,13 +1626,13 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k;
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.UsersController = void 0;
-const common_1 = __webpack_require__(11);
-const swagger_1 = __webpack_require__(2);
-const jwt_auth_guard_1 = __webpack_require__(12);
-const current_user_decorator_1 = __webpack_require__(33);
-const user_entity_1 = __webpack_require__(7);
-const users_service_1 = __webpack_require__(34);
-const user_dto_1 = __webpack_require__(36);
+const common_1 = __webpack_require__(/*! @nestjs/common */ "@nestjs/common");
+const swagger_1 = __webpack_require__(/*! @nestjs/swagger */ "@nestjs/swagger");
+const jwt_auth_guard_1 = __webpack_require__(/*! @/modules/auth/guards/jwt-auth.guard */ "./src/modules/auth/guards/jwt-auth.guard.ts");
+const current_user_decorator_1 = __webpack_require__(/*! @/modules/auth/decorators/current-user.decorator */ "./src/modules/auth/decorators/current-user.decorator.ts");
+const user_entity_1 = __webpack_require__(/*! @/database/entities/user.entity */ "./src/database/entities/user.entity.ts");
+const users_service_1 = __webpack_require__(/*! ./users.service */ "./src/modules/users/users.service.ts");
+const user_dto_1 = __webpack_require__(/*! ./dto/user.dto */ "./src/modules/users/dto/user.dto.ts");
 let UsersController = class UsersController {
     constructor(usersService) {
         this.usersService = usersService;
@@ -1561,21 +1718,46 @@ exports.UsersController = UsersController = __decorate([
 
 
 /***/ }),
-/* 33 */
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+
+/***/ "./src/modules/users/users.module.ts":
+/*!*******************************************!*\
+  !*** ./src/modules/users/users.module.ts ***!
+  \*******************************************/
+/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
 
 
+var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
+    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+    return c > 3 && r && Object.defineProperty(target, key, r), r;
+};
 Object.defineProperty(exports, "__esModule", ({ value: true }));
-exports.CurrentUser = void 0;
-const common_1 = __webpack_require__(11);
-exports.CurrentUser = (0, common_1.createParamDecorator)((data, ctx) => {
-    const request = ctx.switchToHttp().getRequest();
-    return request.user;
-});
+exports.UsersModule = void 0;
+const nestjs_1 = __webpack_require__(/*! @mikro-orm/nestjs */ "@mikro-orm/nestjs");
+const common_1 = __webpack_require__(/*! @nestjs/common */ "@nestjs/common");
+const user_entity_1 = __webpack_require__(/*! @/database/entities/user.entity */ "./src/database/entities/user.entity.ts");
+const users_controller_1 = __webpack_require__(/*! ./users.controller */ "./src/modules/users/users.controller.ts");
+const users_service_1 = __webpack_require__(/*! ./users.service */ "./src/modules/users/users.service.ts");
+let UsersModule = class UsersModule {
+};
+exports.UsersModule = UsersModule;
+exports.UsersModule = UsersModule = __decorate([
+    (0, common_1.Module)({
+        imports: [nestjs_1.MikroOrmModule.forFeature([user_entity_1.User])],
+        controllers: [users_controller_1.UsersController],
+        providers: [users_service_1.UsersService],
+        exports: [users_service_1.UsersService],
+    })
+], UsersModule);
 
 
 /***/ }),
-/* 34 */
+
+/***/ "./src/modules/users/users.service.ts":
+/*!********************************************!*\
+  !*** ./src/modules/users/users.service.ts ***!
+  \********************************************/
 /***/ (function(__unused_webpack_module, exports, __webpack_require__) {
 
 
@@ -1591,11 +1773,11 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 var _a;
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.UsersService = void 0;
-const bcrypt = __webpack_require__(8);
-const appointment_entity_1 = __webpack_require__(5);
-const common_1 = __webpack_require__(11);
-const postgresql_1 = __webpack_require__(35);
-const user_entity_1 = __webpack_require__(7);
+const bcrypt = __webpack_require__(/*! bcryptjs */ "bcryptjs");
+const appointment_entity_1 = __webpack_require__(/*! @/database/entities/appointment.entity */ "./src/database/entities/appointment.entity.ts");
+const common_1 = __webpack_require__(/*! @nestjs/common */ "@nestjs/common");
+const postgresql_1 = __webpack_require__(/*! @mikro-orm/postgresql */ "@mikro-orm/postgresql");
+const user_entity_1 = __webpack_require__(/*! @/database/entities/user.entity */ "./src/database/entities/user.entity.ts");
 let UsersService = class UsersService {
     constructor(em) {
         this.em = em;
@@ -1712,206 +1894,188 @@ exports.UsersService = UsersService = __decorate([
 
 
 /***/ }),
-/* 35 */
+
+/***/ "@mikro-orm/core":
+/*!**********************************!*\
+  !*** external "@mikro-orm/core" ***!
+  \**********************************/
 /***/ ((module) => {
 
-module.exports = require("@mikro-orm/postgresql");
+module.exports = require("@mikro-orm/core");
 
 /***/ }),
-/* 36 */
-/***/ (function(__unused_webpack_module, exports, __webpack_require__) {
 
-
-var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
-    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
-    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
-    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
-    return c > 3 && r && Object.defineProperty(target, key, r), r;
-};
-var __metadata = (this && this.__metadata) || function (k, v) {
-    if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
-};
-var _a, _b, _c, _d;
-Object.defineProperty(exports, "__esModule", ({ value: true }));
-exports.UserProfileDto = exports.ChangePasswordDto = exports.UpdateProfileDto = void 0;
-const swagger_1 = __webpack_require__(2);
-const class_validator_1 = __webpack_require__(16);
-const user_entity_1 = __webpack_require__(7);
-class UpdateProfileDto {
-}
-exports.UpdateProfileDto = UpdateProfileDto;
-__decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: "User's first name" }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
-    __metadata("design:type", String)
-], UpdateProfileDto.prototype, "firstName", void 0);
-__decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: "User's last name" }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
-    __metadata("design:type", String)
-], UpdateProfileDto.prototype, "lastName", void 0);
-__decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: "User's email address" }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsEmail)(),
-    __metadata("design:type", String)
-], UpdateProfileDto.prototype, "email", void 0);
-__decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: "User's phone number" }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
-    __metadata("design:type", String)
-], UpdateProfileDto.prototype, "phone", void 0);
-__decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: "User's date of birth" }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsDateString)(),
-    __metadata("design:type", String)
-], UpdateProfileDto.prototype, "dateOfBirth", void 0);
-__decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: "User's address" }),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
-    __metadata("design:type", String)
-], UpdateProfileDto.prototype, "address", void 0);
-class ChangePasswordDto {
-}
-exports.ChangePasswordDto = ChangePasswordDto;
-__decorate([
-    (0, swagger_1.ApiProperty)({ description: "Current password" }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.MinLength)(6),
-    __metadata("design:type", String)
-], ChangePasswordDto.prototype, "currentPassword", void 0);
-__decorate([
-    (0, swagger_1.ApiProperty)({ description: "New password" }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.MinLength)(6),
-    __metadata("design:type", String)
-], ChangePasswordDto.prototype, "newPassword", void 0);
-class UserProfileDto {
-}
-exports.UserProfileDto = UserProfileDto;
-__decorate([
-    (0, swagger_1.ApiProperty)({ description: "User ID" }),
-    __metadata("design:type", String)
-], UserProfileDto.prototype, "id", void 0);
-__decorate([
-    (0, swagger_1.ApiProperty)({ description: "User's email address" }),
-    __metadata("design:type", String)
-], UserProfileDto.prototype, "email", void 0);
-__decorate([
-    (0, swagger_1.ApiProperty)({ description: "User's first name" }),
-    __metadata("design:type", String)
-], UserProfileDto.prototype, "firstName", void 0);
-__decorate([
-    (0, swagger_1.ApiProperty)({ description: "User's last name" }),
-    __metadata("design:type", String)
-], UserProfileDto.prototype, "lastName", void 0);
-__decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: "User's phone number" }),
-    __metadata("design:type", String)
-], UserProfileDto.prototype, "phone", void 0);
-__decorate([
-    (0, swagger_1.ApiProperty)({ description: "User's role" }),
-    (0, class_validator_1.IsEnum)(user_entity_1.UserRole),
-    __metadata("design:type", typeof (_a = typeof user_entity_1.UserRole !== "undefined" && user_entity_1.UserRole) === "function" ? _a : Object)
-], UserProfileDto.prototype, "role", void 0);
-__decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: "User's date of birth" }),
-    __metadata("design:type", typeof (_b = typeof Date !== "undefined" && Date) === "function" ? _b : Object)
-], UserProfileDto.prototype, "dateOfBirth", void 0);
-__decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: "User's address" }),
-    __metadata("design:type", String)
-], UserProfileDto.prototype, "address", void 0);
-__decorate([
-    (0, swagger_1.ApiProperty)({ description: "Account creation date" }),
-    __metadata("design:type", typeof (_c = typeof Date !== "undefined" && Date) === "function" ? _c : Object)
-], UserProfileDto.prototype, "createdAt", void 0);
-__decorate([
-    (0, swagger_1.ApiProperty)({ description: "Last update date" }),
-    __metadata("design:type", typeof (_d = typeof Date !== "undefined" && Date) === "function" ? _d : Object)
-], UserProfileDto.prototype, "updatedAt", void 0);
-__decorate([
-    (0, swagger_1.ApiProperty)({ description: "User's full name" }),
-    __metadata("design:type", String)
-], UserProfileDto.prototype, "fullName", void 0);
-
-
-/***/ }),
-/* 37 */
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
-
-
-Object.defineProperty(exports, "__esModule", ({ value: true }));
-const appointment_entity_1 = __webpack_require__(5);
-const entity_generator_1 = __webpack_require__(38);
-const core_1 = __webpack_require__(6);
-const migrations_1 = __webpack_require__(39);
-const seeder_1 = __webpack_require__(40);
-const user_entity_1 = __webpack_require__(7);
-const postgresql_1 = __webpack_require__(35);
-exports["default"] = (0, postgresql_1.defineConfig)({
-    host: process.env.DB_HOST || "localhost",
-    port: parseInt(process.env.DB_PORT || "5432"),
-    user: process.env.DB_USER || "postgres",
-    password: process.env.DB_PASSWORD || "SQL2599",
-    dbName: process.env.DB_NAME || "toothfair",
-    entities: [user_entity_1.User, appointment_entity_1.Appointment],
-    debug: process.env.NODE_ENV === "development",
-    loadStrategy: core_1.LoadStrategy.JOINED,
-    migrations: {
-        path: "dist/database/migrations",
-        pathTs: "src/database/migrations",
-        tableName: "mikro_orm_migrations",
-        transactional: true,
-        disableForeignKeys: true,
-        allOrNothing: true,
-        dropTables: true,
-        safe: false,
-        snapshot: true,
-    },
-    seeder: {
-        path: "dist/database/seeds",
-        pathTs: "src/database/seeds",
-        defaultSeeder: "DatabaseSeeder",
-        glob: "!(*.d).{js,ts}",
-        emit: "ts",
-        fileName: (className) => className,
-    },
-    extensions: [migrations_1.Migrator, entity_generator_1.EntityGenerator, seeder_1.SeedManager],
-});
-
-
-/***/ }),
-/* 38 */
+/***/ "@mikro-orm/entity-generator":
+/*!**********************************************!*\
+  !*** external "@mikro-orm/entity-generator" ***!
+  \**********************************************/
 /***/ ((module) => {
 
 module.exports = require("@mikro-orm/entity-generator");
 
 /***/ }),
-/* 39 */
+
+/***/ "@mikro-orm/migrations":
+/*!****************************************!*\
+  !*** external "@mikro-orm/migrations" ***!
+  \****************************************/
 /***/ ((module) => {
 
 module.exports = require("@mikro-orm/migrations");
 
 /***/ }),
-/* 40 */
+
+/***/ "@mikro-orm/nestjs":
+/*!************************************!*\
+  !*** external "@mikro-orm/nestjs" ***!
+  \************************************/
+/***/ ((module) => {
+
+module.exports = require("@mikro-orm/nestjs");
+
+/***/ }),
+
+/***/ "@mikro-orm/postgresql":
+/*!****************************************!*\
+  !*** external "@mikro-orm/postgresql" ***!
+  \****************************************/
+/***/ ((module) => {
+
+module.exports = require("@mikro-orm/postgresql");
+
+/***/ }),
+
+/***/ "@mikro-orm/seeder":
+/*!************************************!*\
+  !*** external "@mikro-orm/seeder" ***!
+  \************************************/
 /***/ ((module) => {
 
 module.exports = require("@mikro-orm/seeder");
 
 /***/ }),
-/* 41 */
+
+/***/ "@nestjs/common":
+/*!*********************************!*\
+  !*** external "@nestjs/common" ***!
+  \*********************************/
+/***/ ((module) => {
+
+module.exports = require("@nestjs/common");
+
+/***/ }),
+
+/***/ "@nestjs/config":
+/*!*********************************!*\
+  !*** external "@nestjs/config" ***!
+  \*********************************/
+/***/ ((module) => {
+
+module.exports = require("@nestjs/config");
+
+/***/ }),
+
+/***/ "@nestjs/core":
+/*!*******************************!*\
+  !*** external "@nestjs/core" ***!
+  \*******************************/
 /***/ ((module) => {
 
 module.exports = require("@nestjs/core");
 
+/***/ }),
+
+/***/ "@nestjs/jwt":
+/*!******************************!*\
+  !*** external "@nestjs/jwt" ***!
+  \******************************/
+/***/ ((module) => {
+
+module.exports = require("@nestjs/jwt");
+
+/***/ }),
+
+/***/ "@nestjs/passport":
+/*!***********************************!*\
+  !*** external "@nestjs/passport" ***!
+  \***********************************/
+/***/ ((module) => {
+
+module.exports = require("@nestjs/passport");
+
+/***/ }),
+
+/***/ "@nestjs/swagger":
+/*!**********************************!*\
+  !*** external "@nestjs/swagger" ***!
+  \**********************************/
+/***/ ((module) => {
+
+module.exports = require("@nestjs/swagger");
+
+/***/ }),
+
+/***/ "bcryptjs":
+/*!***************************!*\
+  !*** external "bcryptjs" ***!
+  \***************************/
+/***/ ((module) => {
+
+module.exports = require("bcryptjs");
+
+/***/ }),
+
+/***/ "class-transformer":
+/*!************************************!*\
+  !*** external "class-transformer" ***!
+  \************************************/
+/***/ ((module) => {
+
+module.exports = require("class-transformer");
+
+/***/ }),
+
+/***/ "class-validator":
+/*!**********************************!*\
+  !*** external "class-validator" ***!
+  \**********************************/
+/***/ ((module) => {
+
+module.exports = require("class-validator");
+
+/***/ }),
+
+/***/ "compression":
+/*!******************************!*\
+  !*** external "compression" ***!
+  \******************************/
+/***/ ((module) => {
+
+module.exports = require("compression");
+
+/***/ }),
+
+/***/ "passport-jwt":
+/*!*******************************!*\
+  !*** external "passport-jwt" ***!
+  \*******************************/
+/***/ ((module) => {
+
+module.exports = require("passport-jwt");
+
+/***/ }),
+
+/***/ "uuid":
+/*!***********************!*\
+  !*** external "uuid" ***!
+  \***********************/
+/***/ ((module) => {
+
+module.exports = require("uuid");
+
 /***/ })
-/******/ 	]);
+
+/******/ 	});
 /************************************************************************/
 /******/ 	// The module cache
 /******/ 	var __webpack_module_cache__ = {};
@@ -1942,14 +2106,17 @@ var __webpack_exports__ = {};
 // This entry needs to be wrapped in an IIFE because it needs to be isolated against other modules in the chunk.
 (() => {
 var exports = __webpack_exports__;
+/*!*********************!*\
+  !*** ./src/main.ts ***!
+  \*********************/
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
-const compression = __webpack_require__(1);
-const swagger_1 = __webpack_require__(2);
-const app_module_1 = __webpack_require__(3);
-const core_1 = __webpack_require__(6);
-const core_2 = __webpack_require__(41);
-const common_1 = __webpack_require__(11);
+const compression = __webpack_require__(/*! compression */ "compression");
+const swagger_1 = __webpack_require__(/*! @nestjs/swagger */ "@nestjs/swagger");
+const app_module_1 = __webpack_require__(/*! ./app.module */ "./src/app.module.ts");
+const core_1 = __webpack_require__(/*! @mikro-orm/core */ "@mikro-orm/core");
+const core_2 = __webpack_require__(/*! @nestjs/core */ "@nestjs/core");
+const common_1 = __webpack_require__(/*! @nestjs/common */ "@nestjs/common");
 async function bootstrap() {
     const app = await core_2.NestFactory.create(app_module_1.AppModule);
     try {
@@ -1972,7 +2139,7 @@ async function bootstrap() {
     app.setGlobalPrefix(process.env.API_PREFIX || "api/v1");
     app.useGlobalPipes(new common_1.ValidationPipe({
         whitelist: true,
-        forbidNonWhitelisted: true,
+        forbidNonWhitelisted: false,
         transform: true,
         transformOptions: {
             enableImplicitConversion: true,
