@@ -1,0 +1,107 @@
+# ToothFair Free Tier Deployment
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: toothfair
+
+---
+# Combined Backend + Database Deployment (Higher Memory)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: toothfair-backend
+  namespace: toothfair
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: toothfair-backend
+  template:
+    metadata:
+      labels:
+        app: toothfair-backend
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: ip-192-168-51-227.ap-southeast-1.compute.internal
+      containers:
+        - name: postgres
+          image: postgres:15-alpine
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_DB
+              valueFrom:
+                secretKeyRef:
+                  name: toothfair-db-secret
+                  key: DB_NAME
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: toothfair-db-secret
+                  key: DB_USER
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: toothfair-db-secret
+                  key: DB_PASSWORD
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "50m"
+            limits:
+              memory: "256Mi"
+              cpu: "100m"
+        - name: backend
+          image: 302559617968.dkr.ecr.ap-southeast-1.amazonaws.com/toothfair-backend:latest
+          ports:
+            - containerPort: 3000
+          env:
+            - name: NODE_ENV
+              value: "development"
+            - name: PORT
+              value: "3000"
+            - name: DB_HOST
+              value: "localhost"
+            - name: DB_PORT
+              value: "5432"
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: toothfair-db-secret
+                  key: DB_USER
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: toothfair-db-secret
+                  key: DB_PASSWORD
+            - name: DB_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: toothfair-db-secret
+                  key: DB_NAME
+            - name: JWT_SECRET
+              value: "test-secret-key"
+            - name: CORS_ORIGIN
+              value: "http://a7d789c0702c34f0c805fc30fc9c8cf8-1530329911.ap-southeast-1.elb.amazonaws.com"
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "100m"
+            limits:
+              memory: "512Mi"
+              cpu: "200m"
+
+---
+# Backend Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: toothfair-backend-service
+  namespace: toothfair
+spec:
+  selector:
+    app: toothfair-backend
+  ports:
+    - port: 80
+      targetPort: 3000
+  type: LoadBalancer
